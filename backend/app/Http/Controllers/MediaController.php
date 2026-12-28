@@ -9,6 +9,7 @@ use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
@@ -51,7 +52,14 @@ class MediaController extends Controller
      */
     public function store(StoreMediaRequest $request): JsonResponse
     {
-        $media = Media::create($request->validated());
+        $data = collect($request->validated())->except('thumbnail')->toArray();
+        $data['user_id'] = $request->user()?->id;
+
+        if ($request->hasFile('thumbnail')) {
+            $data['thumbnail_path'] = $request->file('thumbnail')->store('thumbnails', 'public');
+        }
+
+        $media = Media::create($data);
 
         return (new MediaResource($media))
             ->response()
@@ -75,7 +83,18 @@ class MediaController extends Controller
      */
     public function update(UpdateMediaRequest $request, Media $medium): JsonResponse
     {
-        $medium->update($request->validated());
+        if ($forbidden = $this->ensureOwnership($request, $medium)) {
+            return $forbidden;
+        }
+
+        $data = collect($request->validated())->except('thumbnail')->toArray();
+
+        if ($request->hasFile('thumbnail')) {
+            $this->deleteThumbnailIfExists($medium->thumbnail_path);
+            $data['thumbnail_path'] = $request->file('thumbnail')->store('thumbnails', 'public');
+        }
+
+        $medium->update($data);
 
         return (new MediaResource($medium->fresh()))
             ->response()
@@ -85,12 +104,41 @@ class MediaController extends Controller
     /**
      * Remove the specified media from storage.
      */
-    public function destroy(Media $medium): JsonResponse
+    public function destroy(Request $request, Media $medium): JsonResponse
     {
+        if ($forbidden = $this->ensureOwnership($request, $medium)) {
+            return $forbidden;
+        }
+
+        $this->deleteThumbnailIfExists($medium->thumbnail_path);
         $medium->delete();
 
         return response()->json([
             'message' => 'Media successfully deleted from FlipPlay.',
         ], 200);
+    }
+
+    /**
+     * Ensure the authenticated creator owns the target media item.
+     */
+    protected function ensureOwnership(Request $request, Media $medium): ?JsonResponse
+    {
+        if ($medium->user_id !== $request->user()?->id) {
+            return response()->json([
+                'message' => 'Forbidden. You can only manage media that you created.',
+            ], 403);
+        }
+
+        return null;
+    }
+
+    /**
+     * Delete an existing thumbnail file from the public disk.
+     */
+    protected function deleteThumbnailIfExists(?string $path): void
+    {
+        if ($path && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }
