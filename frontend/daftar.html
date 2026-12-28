@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar - Flipplay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="./dist/output.css" rel="stylesheet" />
+</head>
+<body class="bg-bg font-body text-ink antialiased">
+
+  <header class="border-b border-line">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Navigasi utama">
+      <a href="./index.html" class="font-display text-xl font-bold tracking-tight">Flip<span class="text-accent">play</span></a>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="./index.html" class="text-ink-muted hover:text-ink">Beranda</a>
+        <a href="./login.html" class="text-accent hover:underline">Sudah punya akun? Masuk</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-lg px-6 py-12">
+    <h1 class="font-display text-3xl font-bold tracking-tight">Buat akunmu</h1>
+    <p class="mt-2 text-ink-muted">Daftar untuk mendapatkan token JWT Flipplay. Pilih role sesuai kebutuhan.</p>
+
+    <div id="register-alert" hidden role="alert" class="mt-6 rounded-xl border border-danger/50 bg-surface p-4 text-sm text-danger"></div>
+
+    <form id="daftar-form" class="mt-8 space-y-5" novalidate>
+      <fieldset class="grid grid-cols-2 gap-4">
+        <legend class="mb-3 text-sm font-medium">Daftar sebagai</legend>
+        <label class="cursor-pointer">
+          <input type="radio" name="role" value="user" class="peer sr-only" checked />
+          <span class="block rounded-xl border border-line bg-surface p-4 peer-checked:border-accent peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+            <span class="block font-display font-semibold">User</span>
+            <span class="text-xs text-ink-muted">Baca &amp; tonton koleksi</span>
+          </span>
+        </label>
+        <label class="cursor-pointer">
+          <input type="radio" name="role" value="creator" class="peer sr-only" />
+          <span class="block rounded-xl border border-line bg-surface p-4 peer-checked:border-accent peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+            <span class="block font-display font-semibold">Creator</span>
+            <span class="text-xs text-ink-muted">Akses Creator Studio</span>
+          </span>
+        </label>
+      </fieldset>
+      <p data-error-for="role" class="mt-1 min-h-5 text-sm text-danger"></p>
+
+      <div>
+        <label for="name" class="mb-1 block text-sm font-medium">Nama lengkap</label>
+        <input id="name" name="name" type="text" autocomplete="name" class="field" aria-describedby="name-error" />
+        <p id="name-error" data-error-for="name" class="mt-1 min-h-5 text-sm text-danger"></p>
+      </div>
+
+      <div>
+        <label for="email" class="mb-1 block text-sm font-medium">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" class="field" aria-describedby="email-error" />
+        <p id="email-error" data-error-for="email" class="mt-1 min-h-5 text-sm text-danger"></p>
+      </div>
+
+      <div>
+        <label for="password" class="mb-1 block text-sm font-medium">Kata sandi (minimal 8 karakter)</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" class="field" aria-describedby="password-error" />
+        <p id="password-error" data-error-for="password" class="mt-1 min-h-5 text-sm text-danger"></p>
+      </div>
+
+      <div>
+        <label for="password_confirmation" class="mb-1 block text-sm font-medium">Ulangi kata sandi</label>
+        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" class="field" aria-describedby="confirm-error" />
+        <p id="confirm-error" data-error-for="password_confirmation" class="mt-1 min-h-5 text-sm text-danger"></p>
+      </div>
+
+      <button id="daftar-submit" type="submit" class="w-full cursor-pointer rounded-lg bg-accent px-6 py-3 font-medium text-bg hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        Daftar Sekarang
+      </button>
+      <p id="form-status" role="status" class="text-sm text-accent-2"></p>
+    </form>
+  </main>
+
+  <script type="module" src="./src/js/pages/daftar.js"></script>
+</body>
+</html>

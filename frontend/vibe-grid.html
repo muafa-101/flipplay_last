@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jelajah Katalog - Flipplay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="./dist/output.css" rel="stylesheet" />
+</head>
+<body class="bg-bg font-body text-ink antialiased">
+
+  <header class="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4" aria-label="Navigasi utama">
+      <a href="./index.html" class="font-display text-xl font-bold tracking-tight">Flip<span class="text-accent">play</span></a>
+      <ul id="nav-menu" class="order-last hidden w-full pt-4 text-sm text-ink-muted md:order-none md:flex md:w-auto md:items-center md:gap-8 md:pt-0">
+        <li><a href="./index.html" class="block py-2 hover:text-ink md:py-0">Beranda</a></li>
+        <li><a href="./vibe-grid.html" class="block py-2 font-medium text-ink md:py-0">Jelajah</a></li>
+        <li id="nav-creator-item" hidden><a href="./creator-studio.html" class="block py-2 font-medium text-accent hover:text-accent/80 md:py-0">Creator Studio</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <div id="nav-auth" class="flex items-center gap-3"></div>
+        <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu" class="rounded-lg border border-line p-2 md:hidden">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <h1 class="font-display text-3xl font-bold tracking-tight">Jelajah Katalog Flipplay</h1>
+    <p class="mt-2 text-ink-muted">Semua komik, buku, film, seri, dan podcast langsung dari FlipPlay API.</p>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="search" class="mb-1 block text-sm font-medium">Cari judul</label>
+        <input id="search" type="search" placeholder="Ketik judul media..." autocomplete="off" class="field" />
+      </div>
+      <div>
+        <label for="filter-type" class="mb-1 block text-sm font-medium">Tipe media</label>
+        <select id="filter-type" class="field">
+          <option value="">Semua tipe</option>
+          <option value="movie">Movie</option>
+          <option value="series">Series</option>
+          <option value="podcast">Podcast</option>
+          <option value="book">Book</option>
+          <option value="music">Music</option>
+        </select>
+      </div>
+    </div>
+
+    <p id="result-count" role="status" class="mt-6 text-sm text-ink-muted"></p>
+    <p id="loading" role="status" class="mt-6 text-ink-muted">Memuat data dari FlipPlay API...</p>
+
+    <div id="error" hidden role="alert" class="mt-10 rounded-xl border border-danger/50 bg-surface p-6">
+      <p id="error-message" class="text-danger">Data gagal dimuat.</p>
+      <button id="retry" type="button" class="mt-4 cursor-pointer rounded-lg border border-line px-4 py-2 text-sm font-medium hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Coba lagi</button>
+    </div>
+
+    <p id="empty" hidden class="mt-10 text-ink-muted">Tidak ada media yang cocok. Coba ubah kata kunci atau filternya.</p>
+
+    <div id="media-grid" class="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4"></div>
+  </main>
+
+  <script type="module" src="./src/js/pages/vibe-grid.js"></script>
+</body>
+</html>

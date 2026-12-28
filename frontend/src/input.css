@@ -1,0 +1,22 @@
+@import "tailwindcss";
+ 
+@theme {
+  --color-bg: #0f1117;
+  --color-surface: #171a23;
+  --color-line: #262b38;
+  --color-ink: #e6e8ee;
+  --color-ink-muted: #9aa3b5;
+  --color-accent: #8b8cf5;
+  --color-accent-2: #6cc4b8;
+  --color-danger: #e5898b;
+ 
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+ 
+/* Gaya input form, dipakai ulang di semua halaman form */
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface px-4 py-3 text-ink focus-visible:outline-2 focus-visible:outline-accent aria-[invalid=true]:border-danger;
+  }
+}

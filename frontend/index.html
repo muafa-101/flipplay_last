@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flipplay - Baca komik dan buku, tonton film, di satu tempat</title>
+  <meta name="description" content="Flipplay adalah studi kasus fiksi untuk pembelajaran pemrograman web." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="./dist/output.css" rel="stylesheet" />
+</head>
+<body class="bg-bg font-body text-ink antialiased">
+
+  <!-- Navbar -->
+<header class="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4" aria-label="Navigasi utama">
+    <a href="./index.html" class="font-display text-xl font-bold tracking-tight">Flip<span class="text-accent">play</span></a>
+    <ul id="nav-menu" class="order-last hidden w-full pt-4 text-sm text-ink-muted md:order-none md:flex md:w-auto md:items-center md:gap-8 md:pt-0">
+      <li><a href="#koleksi" class="block py-2 hover:text-ink md:py-0">Koleksi</a></li>
+      <li><a href="#fitur" class="block py-2 hover:text-ink md:py-0">Fitur</a></li>
+      <li><a href="#harga" class="block py-2 hover:text-ink md:py-0">Harga</a></li>
+      <li><a href="./vibe-grid.html" class="block py-2 hover:text-ink md:py-0">Jelajah</a></li>
+      <li id="nav-creator-item" hidden><a href="./creator-studio.html" class="block py-2 font-medium text-accent hover:text-accent/80 md:py-0">Creator Studio</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <div id="nav-auth" class="flex items-center gap-3">
+        <a href="./login.html" class="rounded-lg border border-line px-3.5 py-2 text-sm font-medium text-ink hover:bg-surface">Masuk</a>
+        <a href="./daftar.html" class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-bg hover:bg-accent/90">Daftar</a>
+      </div>
+      <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu" class="rounded-lg border border-line p-2 md:hidden">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+  <main>
+    <!-- Hero -->
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+      <div>
+        <h1 class="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          Baca halamannya, lalu tonton filmnya.
+        </h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-ink-muted">
+          Flipplay menyatukan komik, buku, dan film dalam satu aplikasi. Berhenti di halaman 42 atau menit ke-18, lanjutkan kapan saja dari perangkat apa pun.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="./daftar.html?paket=gratis" class="rounded-lg bg-accent px-6 py-3 font-medium text-bg hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Coba gratis</a>
+          <a href="./daftar.html?paket=premium" class="rounded-lg border border-line px-6 py-3 font-medium hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Lihat koleksi</a>
+        </div>
+      </div>
+
+      <!-- Kartu: sisi depan = baca (flip), sisi belakang = tonton (play) -->
+      <div class="flex flex-col items-center gap-4">
+        <button id="flip-card" type="button" aria-pressed="false" aria-label="Balik kartu antara mode baca dan tonton"
+          class="h-80 w-56 cursor-pointer perspective-distant focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:h-96 sm:w-64">
+          <span id="flip-inner" class="relative block h-full w-full transform-3d transition-transform duration-500 motion-reduce:transition-none">
+            <span class="absolute inset-0 flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 text-left backface-hidden">
+              <span class="text-sm text-ink-muted">Komik</span>
+              <span>
+                <span class="block font-display text-3xl font-extrabold leading-tight text-accent">Langit di Balik Atap</span>
+                <span class="mt-2 block text-sm text-ink-muted">Bab 12, halaman 42</span>
+                <span class="mt-4 block h-1.5 w-full rounded-full bg-line"><span class="block h-full w-2/5 rounded-full bg-accent"></span></span>
+              </span>
+            </span>
+            <span class="absolute inset-0 flex rotate-y-180 flex-col justify-between rounded-2xl border border-accent-2/40 bg-surface p-6 text-left backface-hidden">
+              <span class="text-sm text-ink-muted">Film</span>
+              <span>
+                <span class="block font-display text-3xl font-extrabold leading-tight text-accent-2">Langit di Balik Atap</span>
+                <span class="mt-2 block text-sm text-ink-muted">Menit 18 dari 96</span>
+                <span class="mt-4 block h-1.5 w-full rounded-full bg-line"><span class="block h-full w-1/5 rounded-full bg-accent-2"></span></span>
+              </span>
+            </span>
+          </span>
+        </button>
+        <p class="text-sm text-ink-muted">Klik kartunya: judul yang sama, dibaca atau ditonton.</p>
+      </div>
+    </section>
+
+    <!-- Koleksi (Live dari FlipPlay API) -->
+    <section id="koleksi" class="mx-auto max-w-6xl px-6 pb-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-3xl font-bold tracking-tight">Sedang ramai dibaca dan ditonton</h2>
+          <p class="mt-2 text-sm text-ink-muted">Katalog media terbaru langsung dari FlipPlay API.</p>
+        </div>
+        <a href="./vibe-grid.html" class="text-sm font-medium text-accent hover:underline">Lihat semua &rarr;</a>
+      </div>
+
+      <p id="home-media-loading" role="status" class="mt-8 text-sm text-ink-muted">Memuat katalog media...</p>
+      <div id="home-media-error" hidden role="alert" class="mt-8 rounded-xl border border-danger/50 bg-surface p-5 text-sm text-danger"></div>
+      <div id="home-media-grid" class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- Fitur -->
+    <section id="fitur" class="border-y border-line bg-surface">
+      <div class="mx-auto max-w-6xl px-6 py-20">
+        <h2 class="max-w-xl font-display text-3xl font-bold tracking-tight">Satu akun untuk semua yang kamu nikmati.</h2>
+        <dl class="mt-12 divide-y divide-line border-y border-line">
+          <div class="grid gap-2 py-6 md:grid-cols-3 md:gap-8">
+            <dt class="font-display text-lg font-semibold text-accent">Lanjut di mana saja</dt>
+            <dd class="text-ink-muted md:col-span-2">Halaman terakhir dan menit terakhir tersimpan otomatis di semua perangkat.</dd>
+          </div>
+          <div class="grid gap-2 py-6 md:grid-cols-3 md:gap-8">
+            <dt class="font-display text-lg font-semibold text-accent">Mode baca malam</dt>
+            <dd class="text-ink-muted md:col-span-2">Latar gelap yang lembut dan ukuran huruf yang bisa diatur, nyaman untuk membaca sebelum tidur.</dd>
+          </div>
+          <div class="grid gap-2 py-6 md:grid-cols-3 md:gap-8">
+            <dt class="font-display text-lg font-semibold text-accent">Unduh untuk offline</dt>
+            <dd class="text-ink-muted md:col-span-2">Simpan komik, buku, dan film sebelum bepergian, lalu nikmati tanpa sinyal.</dd>
+          </div>
+          <div class="grid gap-2 py-6 md:grid-cols-3 md:gap-8">
+            <dt class="font-display text-lg font-semibold text-accent">Rak pribadi</dt>
+            <dd class="text-ink-muted md:col-span-2">Kumpulkan judul favorit ke rak sendiri, lengkap dengan catatan dan penanda halaman.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Cara kerja -->
+    <section class="mx-auto max-w-6xl px-6 py-20">
+      <h2 class="font-display text-3xl font-bold tracking-tight">Cara memulai</h2>
+      <ol class="mt-10 grid gap-10 md:grid-cols-3">
+        <li class="border-l-2 border-accent pl-5">
+          <p class="font-display text-lg font-semibold">Buat akun</p>
+          <p class="mt-2 text-ink-muted">Daftar dengan email, tanpa kartu kredit untuk paket gratis.</p>
+        </li>
+        <li class="border-l-2 border-accent pl-5">
+          <p class="font-display text-lg font-semibold">Pilih judul</p>
+          <p class="mt-2 text-ink-muted">Telusuri koleksi komik, buku, dan film, lalu tambahkan ke rakmu.</p>
+        </li>
+        <li class="border-l-2 border-accent pl-5">
+          <p class="font-display text-lg font-semibold">Baca atau tonton</p>
+          <p class="mt-2 text-ink-muted">Buka kapan saja. Progresmu langsung ikut tersimpan.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Harga -->
+    <section id="harga" class="border-t border-line bg-surface">
+      <div class="mx-auto max-w-4xl px-6 py-20">
+        <h2 class="font-display text-3xl font-bold tracking-tight">Pilih paket</h2>
+        <p class="mt-3 text-ink-muted">Semua judul, harga, dan paket di sini fiktif, hanya untuk studi kasus.</p>
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-bg p-8">
+            <h3 class="font-display text-xl font-semibold">Gratis</h3>
+            <p class="mt-4 font-display text-4xl font-bold">Rp0</p>
+            <ul class="mt-6 space-y-2 text-ink-muted">
+              <li>Bab awal semua komik dan buku</li>
+              <li>Film pilihan dengan jeda iklan</li>
+            </ul>
+            <a href="#" class="mt-8 block rounded-lg border border-line px-5 py-3 text-center font-medium hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Daftar gratis</a>
+          </div>
+          <div class="rounded-2xl border border-accent/50 bg-bg p-8">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-semibold">Premium</h3>
+              <span class="rounded-full bg-accent-2/15 px-3 py-1 text-xs font-medium text-accent-2">Paling dipilih</span>
+            </div>
+            <p class="mt-4 font-display text-small font-bold">Rp49.000<span class="text-base font-normal text-ink-muted"> / bulan</span></p>
+            <ul class="mt-6 space-y-2 text-ink-muted">
+              <li>Seluruh komik, buku, dan film tanpa iklan</li>
+              <li>Unduh untuk offline</li>
+              <li>Sinkron di semua perangkat</li>
+            </ul>
+            <a href="#" class="mt-8 block rounded-lg bg-blue-800 px-5 py-3 text-center font-medium text-bg hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Pilih Premium</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-ink-muted sm:flex-row sm:justify-between">
+      <p>&copy; 2026 Flipplay. Studi kasus fiksi untuk praktikum pemrograman web.</p>
+      <p>Dibuat dengan Tailwind CSS v4</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/pages/index.js"></script>
+  
+</body>
+</html>

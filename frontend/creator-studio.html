@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Studio - Flipplay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="./dist/output.css" rel="stylesheet" />
+</head>
+<body class="bg-bg font-body text-ink antialiased">
+
+  <header class="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4" aria-label="Navigasi utama">
+      <a href="./index.html" class="font-display text-xl font-bold tracking-tight">Flip<span class="text-accent">play</span></a>
+      <ul id="nav-menu" class="order-last hidden w-full pt-4 text-sm text-ink-muted md:order-none md:flex md:w-auto md:items-center md:gap-8 md:pt-0">
+        <li><a href="./index.html" class="block py-2 hover:text-ink md:py-0">Beranda</a></li>
+        <li><a href="./vibe-grid.html" class="block py-2 hover:text-ink md:py-0">Jelajah</a></li>
+        <li id="nav-creator-item"><a href="./creator-studio.html" class="block py-2 font-medium text-accent md:py-0">Creator Studio</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <div id="nav-auth" class="flex items-center gap-3"></div>
+        <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu" class="rounded-lg border border-line p-2 md:hidden">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <div id="access-denied" hidden class="rounded-2xl border border-danger/50 bg-surface p-8 text-center">
+      <h1 class="font-display text-2xl font-bold text-danger">Akses Ditolak (403)</h1>
+      <p id="access-denied-message" class="mt-2 text-ink-muted">Halaman Creator Studio hanya dapat diakses oleh akun dengan role creator.</p>
+      <a href="./index.html" class="mt-6 inline-block rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-bg hover:bg-accent/90">Kembali ke Beranda</a>
+    </div>
+
+    <div id="studio-content" hidden class="grid gap-10 lg:grid-cols-12">
+      <!-- Form Tambah / Edit Konten -->
+      <section class="lg:col-span-5">
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <div class="flex items-center justify-between">
+            <h1 id="form-heading" class="font-display text-2xl font-bold tracking-tight">Tambah Konten Baru</h1>
+            <button id="cancel-edit" type="button" hidden class="cursor-pointer text-xs text-ink-muted hover:text-ink underline">Batal edit</button>
+          </div>
+          <p class="mt-1 text-sm text-ink-muted">Upload poster/cover dengan <code>FormData</code> (jpg, png, webp maks 2MB).</p>
+
+          <div id="studio-alert" hidden role="alert" class="mt-4 rounded-xl border border-danger/50 bg-bg p-3.5 text-sm text-danger"></div>
+          <div id="studio-success" hidden role="status" class="mt-4 rounded-xl border border-accent-2/50 bg-bg p-3.5 text-sm text-accent-2"></div>
+
+          <form id="media-form" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label for="title" class="mb-1 block text-sm font-medium">Judul Media</label>
+              <input id="title" name="title" type="text" placeholder="Contoh: Langit di Balik Atap" class="field" />
+              <p data-error-for="title" class="mt-1 min-h-4 text-xs text-danger"></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="type" class="mb-1 block text-sm font-medium">Tipe</label>
+                <select id="type" name="type" class="field">
+                  <option value="movie">Movie</option>
+                  <option value="series">Series</option>
+                  <option value="podcast">Podcast</option>
+                  <option value="book">Book</option>
+                  <option value="music">Music</option>
+                </select>
+                <p data-error-for="type" class="mt-1 min-h-4 text-xs text-danger"></p>
+              </div>
+              <div>
+                <label for="genre" class="mb-1 block text-sm font-medium">Genre</label>
+                <input id="genre" name="genre" type="text" placeholder="Sci-Fi / Drama" class="field" />
+                <p data-error-for="genre" class="mt-1 min-h-4 text-xs text-danger"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="duration" class="mb-1 block text-sm font-medium">Durasi (menit)</label>
+                <input id="duration" name="duration" type="number" min="1" placeholder="120" class="field" />
+                <p data-error-for="duration" class="mt-1 min-h-4 text-xs text-danger"></p>
+              </div>
+              <div>
+                <label for="director" class="mb-1 block text-sm font-medium">Kreator / Sutradara</label>
+                <input id="director" name="director" type="text" placeholder="Opsional" class="field" />
+                <p data-error-for="director" class="mt-1 min-h-4 text-xs text-danger"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="description" class="mb-1 block text-sm font-medium">Deskripsi</label>
+              <textarea id="description" name="description" rows="3" placeholder="Sinopsis singkat..." class="field"></textarea>
+              <p data-error-for="description" class="mt-1 min-h-4 text-xs text-danger"></p>
+            </div>
+
+            <div>
+              <label for="thumbnail" class="mb-1 block text-sm font-medium">Cover / Thumbnail (File Upload)</label>
+              <input id="thumbnail" name="thumbnail" type="file" accept="image/png,image/jpeg,image/webp" class="block w-full cursor-pointer rounded-lg border border-line bg-bg px-3 py-2 text-sm text-ink-muted file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-accent/20 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-accent hover:file:bg-accent/30" />
+              <p data-error-for="thumbnail" class="mt-1 min-h-4 text-xs text-danger"></p>
+            </div>
+
+            <button id="media-submit" type="submit" class="w-full cursor-pointer rounded-lg bg-accent px-5 py-3 font-medium text-bg hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              Publikasikan Konten
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Daftar Konten Milik Creator -->
+      <section class="lg:col-span-7">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-2xl font-bold tracking-tight">Konten Studio Kamu</h2>
+            <p class="mt-1 text-sm text-ink-muted">Kelola media yang kamu publikasikan di Flipplay.</p>
+          </div>
+          <span id="studio-count" class="text-sm text-ink-muted"></span>
+        </div>
+
+        <p id="studio-loading" role="status" class="mt-6 text-ink-muted">Memuat konten Creator Studio...</p>
+        <div id="studio-list-error" hidden class="mt-6 rounded-xl border border-danger/50 bg-surface p-4 text-sm text-danger"></div>
+        <p id="studio-empty" hidden class="mt-6 rounded-xl border border-line bg-surface p-6 text-sm text-ink-muted">
+          Belum ada konten yang kamu buat. Tambahkan konten pertamamu lewat form di sebelah kiri.
+        </p>
+
+        <div id="studio-list" class="mt-6 space-y-4"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./src/js/pages/creator-studio.js"></script>
+</body>
+</html>

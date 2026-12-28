@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk - Flipplay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="./dist/output.css" rel="stylesheet" />
+</head>
+<body class="bg-bg font-body text-ink antialiased">
+
+  <header class="border-b border-line">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Navigasi utama">
+      <a href="./index.html" class="font-display text-xl font-bold tracking-tight">Flip<span class="text-accent">play</span></a>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="./index.html" class="text-ink-muted hover:text-ink">Beranda</a>
+        <a href="./daftar.html" class="text-accent hover:underline">Buat akun</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-md px-6 py-14">
+    <h1 class="font-display text-3xl font-bold tracking-tight">Masuk ke Flipplay</h1>
+    <p class="mt-2 text-ink-muted">Gunakan akun JWT kamu untuk mengakses koleksi atau Creator Studio.</p>
+
+    <div id="auth-alert" hidden role="alert" class="mt-6 rounded-xl border border-danger/50 bg-surface p-4 text-sm text-danger"></div>
+
+    <form id="login-form" class="mt-8 space-y-5" novalidate>
+      <div>
+        <label for="email" class="mb-1 block text-sm font-medium">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="abdoel@example.com" class="field" aria-describedby="email-error" />
+        <p id="email-error" data-error-for="email" class="mt-1 min-h-5 text-sm text-danger"></p>
+      </div>
+
+      <div>
+        <label for="password" class="mb-1 block text-sm font-medium">Kata sandi</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" class="field" aria-describedby="password-error" />
+        <p id="password-error" data-error-for="password" class="mt-1 min-h-5 text-sm text-danger"></p>
+      </div>
+
+      <button id="login-submit" type="submit" class="w-full cursor-pointer rounded-lg bg-accent px-6 py-3 font-medium text-bg hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        Masuk
+      </button>
+    </form>
+
+    <div class="mt-8 rounded-xl border border-line bg-surface p-4 text-xs text-ink-muted space-y-1.5">
+      <p class="font-medium text-ink">Akun Demo Seeder:</p>
+      <p>Creator: <code class="text-accent">abdoel@example.com</code> / <code class="text-accent">password123</code></p>
+      <p>User: <code class="text-accent-2">sarah@example.com</code> / <code class="text-accent-2">password123</code></p>
+    </div>
+  </main>
+
+  <script type="module" src="./src/js/pages/login.js"></script>
+</body>
+</html>
